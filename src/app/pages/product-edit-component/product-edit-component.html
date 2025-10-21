@@ -1,0 +1,92 @@
+<form [formGroup]="form" (submit)="persist()" class="container">
+
+  
+  <div hidden>
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>ID</mat-label>
+      <input matInput formControlName="idProduct" />
+    </mat-form-field>
+  </div>
+
+  
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Nombre*</mat-label>
+    <input matInput formControlName="name" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Descripción*</mat-label>
+    <input matInput formControlName="description" />
+  </mat-form-field>
+
+  
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Presentación</mat-label>
+    <input matInput formControlName="presentation" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="half">
+    <mat-label>Precio Unitario*</mat-label>
+    <input matInput type="number" formControlName="price" />
+  </mat-form-field>
+
+  
+  <mat-form-field appearance="outline" class="half">
+    <mat-label>Stock*</mat-label>
+    <input matInput type="number" formControlName="stock" />
+  </mat-form-field>
+
+  
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Categoría*</mat-label>
+    <select matNativeControl formControlName="categoryId">
+      <option [ngValue]="null">Seleccione una categoría</option>
+      <option *ngFor="let c of categories" [ngValue]="c.id">{{ c.name }}</option>
+    </select>
+  </mat-form-field>
+
+  
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Familia*</mat-label>
+    <select matNativeControl formControlName="familyId">
+      <option [ngValue]="null">Seleccione una familia</option>
+      <option *ngFor="let f of families" [ngValue]="f.id">{{ f.name }}</option>
+    </select>
+  </mat-form-field>
+
+  
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Laboratorio*</mat-label>
+    <select matNativeControl formControlName="laboratoryId">
+      <option [ngValue]="null">Seleccione un laboratorio</option>
+      <option *ngFor="let l of laboratories" [ngValue]="l.id">{{ l.name }}</option>
+    </select>
+  </mat-form-field>
+
+  
+  <div class="actions">
+    <button mat-raised-button color="primary" type="submit">Guardar</button>
+    <button mat-stroked-button color="warn" type="button" routerLink="/products">Cancelar</button>
+  </div>
+</form>
+
+
+<style>
+  .container {
+    display: grid;
+    gap: 14px;
+    background: #fff7f7;         
+    border-radius: 16px;
+  }
+  .full { grid-column: 1 / -1; }
+  .half { grid-column: span 1; }
+  @media (min-width: 900px) {
+    .container { grid-template-columns: 1fr 1fr; }
+    .actions { grid-column: 1 / -1; }
+  }
+  .actions {
+    display: flex;
+    gap: 12px;
+    padding-top: 8px;
+  }
+</style>
