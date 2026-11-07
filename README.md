@@ -1,107 +1,40 @@
-# Frontend para Aplicación Web Citas Consultorio Médico
+# Appointment App | Frontend
 
-Proyecto generado usando [Angular CLI](https://github.com/angular/angular-cli) version 20.3.0.
-Frontend para la aplicación web de un consultorio médico, el backend está desarrollado el SrpingBoot.
-Este proyecto es desarrollado como parte del curso <b>Soluciones Web y Aplicaciones Distribuidas</b> con <b>NRC 3421</b>, correspondiente al <b>período UPN 2025-2<b>
+Interfaz web para consultar y gestionar información de pacientes y productos, y consultar médicos. Está construida con Angular y consume servicios HTTP de un backend independiente.
 
-## Development server
+## Funcionalidades
 
-Para iniciar el servidor local de desarrollo, ejecute:
+- Listado de pacientes con filtro, paginación y ordenamiento; creación, edición y eliminación.
+- Catálogo de productos con filtro, paginación, ordenamiento y confirmación de eliminación; formularios de creación y edición.
+- Consulta de médicos.
+- Formularios de productos asociados a categorías, familias y laboratorios mediante servicios HTTP.
+- Navegación por rutas y componentes de Angular Material.
 
-```bash
-ng serve
-```
+Las rutas disponibles son `/patients`, `/patients/new`, `/patients/edit/:id`, `/medics`, `/products`, `/products/new` y `/products/edit/:id`. La aplicación redirige las rutas desconocidas a pacientes.
 
-Cuando el servidor este corriendo, abrir el navegador y navegar a la url `http://localhost:4200/`. La aplicación se actualizará automáticamente cuando cuando modifique los archivos.
-Para iniciar el servidor local y abrir el navegador, ejecute:
+## Tecnologías y organización
 
-```bash
-ng serve -o
-```
+Angular 20, TypeScript, Angular Material, RxJS y Angular Router. El proyecto utiliza Angular CLI; incluye Karma y Jasmine para pruebas.
 
-## Code scaffolding
+- `src/app/pages/`: componentes de presentación y formularios.
+- `src/app/services/`: llamadas HTTP para pacientes, médicos, productos, categorías, familias y laboratorios.
+- `src/app/model/`: tipos de pacientes, médicos y productos.
+- `src/app/app.routes.ts`: rutas de la interfaz.
+- `src/environments/`: dirección del servicio backend.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Instalación y ejecución
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Necesitas Node.js y npm compatibles con Angular 20 y un backend accesible. En la raíz del proyecto:
 
 ```bash
-ng generate --help
+npm ci
+npm start
 ```
 
-## Building
+Abre la dirección que muestre Angular CLI. La configuración actual define `http://localhost:9090` como servidor y `http://localhost:9090/api` como URL base: revisa los archivos de `src/environments/` y las URL utilizadas por cada servicio para adaptarlas al backend. La interfaz necesita que sus rutas HTTP y las del servidor coincidan y que CORS permita el origen de desarrollo.
 
-To build the project run:
+Para generar una compilación de producción ejecuta `npm run build`; para las pruebas configuradas, `npm test`.
 
-```bash
-ng build
-```
+## Alcance
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Ejecutar el proyecto
-
-Después de descargar o clonar el presente proyecto, navegue hasta la carpeta del proyecto y para descargar las dependencias, ejecute:
-
-```bash
-npm install
-```
-
-## Documentación
-
-Crear el proyecto
-
-```bash
-ng new appointmentapp-frontend
-```
-
-Navegar a la carpeta del proyecto
-
-```bash
-cd appointmentapp-frontend
-```
-
-Crear un componente
-
-```bash
-ng generate component pages/component_name --skip-tests
-```
-
-Crear un servicio
-```bash
-ng generate service services/service_name --skip-tests
-```
-
-Crear un modulo
-```bash
-ng generate module material
-```
-
-Agregar estilos: [angular material](https://material.angular.io/), para otro tipo de estilos visite las documentaciones correspondientes.
-
-```bash
-ng add @angular/material
-```
-
-Generar los archivos del environment
-
-```bash
-ng generate environments
-```
-Generar un archivo de centralización de las importaciones
-
-```bash
-ng generate module material
-```
-
-Instalar auth0/angular-jwt. Esta biblioteca ayuda, tiene utilitarios para ver si el token ha expirado o no
-
-```bash
-npm install @auth0/angular-jwt
-
-
-```
+Este repositorio contiene la interfaz; no incluye la base de datos ni implementa por sí mismo el servidor. Los controladores de la API deben ejecutarse por separado.
